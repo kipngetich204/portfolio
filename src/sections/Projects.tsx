@@ -1,10 +1,15 @@
-import { ExternalLink, Github } from 'lucide-react';
+//import { ExternalLink, Github } from 'lucide-react';
 import portfolioData from '../data/portfolio';
 
 export const Projects = () => {
   const { projects } = portfolioData;
-
   return (
+    <div>
+      <div className='bg-red-500 text-cyan-200' ></div>
+    </div>
+  );
+};
+  /*return (
     <section id="projects" className="py-16 sm:py-20 bg-gray-900 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto w-full">
         <h2 className="text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-12 text-white">{projects.title}</h2>
@@ -44,3 +49,4 @@ export const Projects = () => {
     </section>
   );
 };
+*/

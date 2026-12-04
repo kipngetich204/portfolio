@@ -18,7 +18,7 @@ export const Navbar: React.FC<{ activeSection: string }> = ({ activeSection }) =
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = ['home', 'about', 'skills', 'projects', 'contact'];
+  const navLinks = ['home', 'about', 'skills', 'projects', 'contact', 'resume', 'blog'];
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId.toLowerCase());
@@ -28,7 +28,7 @@ export const Navbar: React.FC<{ activeSection: string }> = ({ activeSection }) =
         top: offsetTop,
         behavior: 'smooth'
       });
-      setIsOpen(false);
+      setIsOpen(false); // Close mobile menu after clicking
     }
   };
 

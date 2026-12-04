@@ -31,6 +31,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               className="text-gray-400 hover:text-white transition-colors flex-shrink-0 ml-2"
             >
               <X size={20} className="sm:w-6 sm:h-6" />
+              
             </button>
           </div>
 
