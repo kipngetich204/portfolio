@@ -35,7 +35,7 @@ firebase-export-*/
 # Environment variables (keep the template, ignore real values)
 .env
 .env.*
-!.env.example
+
 
 # Service account keys (needed later for the seed script, never commit)
 serviceAccount*.json
