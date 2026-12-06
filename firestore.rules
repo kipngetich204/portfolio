@@ -1,18 +1,152 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 1, 25);
+
+    // ------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------
+
+    // Single owner account.
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == '1m2SIKCHsSf1KwWGMpKQ3nqOEwg2';
     }
+
+    function isString(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    // ------------------------------------------------------------
+    // Public content: anyone reads, only the owner writes
+    // ------------------------------------------------------------
+
+    // Drafts (published == false) are visible to the owner only.
+    // Public queries must filter with where('published', '==', true).
+    match /projects/{projectId} {
+      allow read: if resource.data.published == true || isOwner();
+      allow write: if isOwner();
+    }
+
+    match /profile/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /skills/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /education/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /experience/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // ------------------------------------------------------------
+    // Visitor events: anyone may create (validated), only the owner reads.
+    // Never updated or deleted by clients. Expiry is handled by the TTL policy.
+    // ------------------------------------------------------------
+
+    function validEventBase(d) {
+      return d.keys().hasAll(['type', 'sessionId', 'path', 'timestamp', 'expireAt'])
+        && isString(d.sessionId, 8, 64)
+        && isString(d.path, 1, 200)
+        && d.timestamp == request.time
+        && d.expireAt is timestamp
+        && d.expireAt > request.time
+        && d.expireAt <= request.time + duration.value(91, 'd');
+    }
+
+    function validEvent(d) {
+      return validEventBase(d) && (
+        (d.type == 'page_view'
+          && d.keys().hasOnly(['type', 'sessionId', 'path', 'timestamp', 'expireAt', 'referrerHost'])
+          && (!('referrerHost' in d) || isString(d.referrerHost, 1, 100)))
+        ||
+        (d.type == 'project_view'
+          && d.keys().hasOnly(['type', 'sessionId', 'path', 'timestamp', 'expireAt', 'projectId'])
+          && 'projectId' in d
+          && isString(d.projectId, 1, 100))
+        ||
+        (d.type == 'cv_download'
+          && d.keys().hasOnly(['type', 'sessionId', 'path', 'timestamp', 'expireAt']))
+        ||
+        (d.type == 'external_link_click'
+          && d.keys().hasOnly(['type', 'sessionId', 'path', 'timestamp', 'expireAt', 'target', 'projectId'])
+          && 'target' in d
+          && d.target in ['github', 'linkedin', 'email', 'repo', 'demo']
+          && (!('projectId' in d) || isString(d.projectId, 1, 100)))
+        ||
+        (d.type == 'contact_submit'
+          && d.keys().hasOnly(['type', 'sessionId', 'path', 'timestamp', 'expireAt', 'success'])
+          && 'success' in d
+          && d.success is bool)
+      );
+    }
+
+    match /events/{eventId} {
+      allow read: if isOwner();
+      allow create: if validEvent(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ------------------------------------------------------------
+    // Audit history: owner only, append-only
+    // ------------------------------------------------------------
+
+    function validAudit(d) {
+      return d.keys().hasAll(['timestamp', 'actorUid', 'action', 'entityType', 'entityId', 'summary'])
+        && d.keys().hasOnly(['timestamp', 'actorUid', 'action', 'entityType', 'entityId', 'summary', 'changes'])
+        && d.timestamp == request.time
+        && d.actorUid == request.auth.uid
+        && d.action in ['create', 'update', 'delete', 'replace']
+        && d.entityType in ['project', 'skill', 'profile', 'education', 'experience', 'cv', 'config']
+        && isString(d.entityId, 1, 200)
+        && isString(d.summary, 1, 500)
+        && (!('changes' in d) || d.changes is map);
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isOwner();
+      allow create: if isOwner() && validAudit(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ------------------------------------------------------------
+    // Contact messages: anyone creates (validated), owner reads and manages
+    // ------------------------------------------------------------
+
+    function validMessage(d) {
+      return d.keys().hasOnly(['name', 'email', 'message', 'createdAt', 'read'])
+        && d.keys().hasAll(['name', 'email', 'message', 'createdAt', 'read'])
+        && isString(d.name, 1, 100)
+        && isString(d.email, 3, 200)
+        && d.email.matches('.+@.+\\..+')
+        && isString(d.message, 1, 2000)
+        && d.createdAt == request.time
+        && d.read == false;
+    }
+
+    match /messages/{messageId} {
+      allow read: if isOwner();
+      allow create: if validMessage(request.resource.data);
+      // The owner may only flip the "read" flag
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow delete: if isOwner();
+    }
+
+    // Anything not matched above is denied by default.
   }
 }
