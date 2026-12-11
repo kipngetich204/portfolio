@@ -8,6 +8,33 @@ import Skills from '@/pages/Skills'
 import About from '@/pages/About'
 import Privacy from '@/pages/Privacy'
 import Contact from '@/pages/Contact'
+import { adminRoutes } from '@/features/admin/routes'
+import { Button } from '@/components/ui'
+import { useAuth } from '@/features/admin/AuthContext'
+import { createProject, deleteProject, updateProject } from '@/features/admin/projectsAdminService'
+
+const base = {
+  title: 'Temp Test', summary: 's', category: 'Test', techTags: ['x'], status: 'ongoing' as const,
+  objective: 'o', architecture: 'a', decisions: 'd', challenges: 'c', outcome: 'out',
+  featured: false, published: false, order: 99,
+}
+
+function TempAdminTest() {
+  const auth = useAuth()
+  if (auth.status !== 'owner') return null
+  const uid = auth.user.uid
+  const log = (label: string) => (r: unknown) => console.log(label, r)
+  const fail = (e: unknown) => console.error(e)
+  return (
+    <Container className="flex flex-wrap gap-3 py-8">
+      <Button onClick={() => createProject(uid, 'temp-test', base).then(log('created')).catch(fail)}>1 Create</Button>
+      <Button onClick={() => updateProject(uid, 'temp-test', { ...base, title: 'Temp Test Edited' }).then(log('changed:')).catch(fail)}>2 Update</Button>
+      <Button onClick={() => updateProject(uid, 'temp-test', { ...base, title: 'Temp Test Edited' }).then(log('changed:')).catch(fail)}>3 Save again (no change)</Button>
+      <Button onClick={() => createProject(uid, 'temp-test', base).then(log('created')).catch(fail)}>4 Create again (duplicate)</Button>
+      <Button variant="secondary" onClick={() => deleteProject(uid, 'temp-test').then(log('deleted')).catch(fail)}>5 Delete</Button>
+    </Container>
+  )
+}
 /** Wraps every route so each navigation starts at the top of the page. */
 function Root() {
   return (
@@ -47,6 +74,7 @@ export const router = createBrowserRouter([
       {
         element: <SiteLayout />,
         children: [
+          { index: true, element: <TempAdminTest /> },
           { path: 'contact', element: <Contact /> },
           { path: 'privacy', element: <Privacy /> },
           { path: 'about', element: <About /> },
@@ -65,6 +93,7 @@ export const router = createBrowserRouter([
         ],
       },
       // /admin routes are added in Slice 3, outside SiteLayout.
+      adminRoutes,
     ],
   },
 ]) 

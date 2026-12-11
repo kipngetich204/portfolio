@@ -37,11 +37,10 @@ createRoot(document.getElementById('root')!).render(
 import { RouterProvider } from 'react-router-dom'
 import '@/index.css'
 import { router } from '@/app/router'
-import ProjectCard from './features/projects/ProjectCard.tsx'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* <RouterProvider router={router} /> */}
-    <Card/>
+    <RouterProvider router={router} />
+    {/* <Card/> */}
   </StrictMode>,
 )
 import { getPublishedProjects, getFeaturedProjects, getProjectBySlug } from '@/features/projects/projectsService'
@@ -57,3 +56,13 @@ getProfile().then((p) => console.log('profile:', p?.name, '|', p?.headline))
 getSkills().then((s) => console.log('skills:', s.length, Object.keys(groupSkills(s))))
 getEducation().then((e) => console.log('education:', e.length))
 getExperience().then((e) => console.log('experience:', e.length));
+
+import { diffFields, summarize } from '@/features/audit/auditService'
+
+const before = { title: 'A', tags: ['x'], note: undefined, updatedAt: 1 }
+const after = { title: 'B', tags: ['x', 'y'], note: 'n', updatedAt: 2 }
+const changes = diffFields(before, after)
+console.log('changed:', changes)
+console.log('same:', diffFields({ a: 1, tags: ['x'] }, { a: 1, tags: ['x'] }))
+console.log('summary:', summarize('update', 'project', 'My App', changes))
+console.log('create:', diffFields(null, { title: 'New' }))
