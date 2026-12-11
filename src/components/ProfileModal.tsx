@@ -26,6 +26,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           {/* Header with close button */}
           <div className="flex justify-between items-center p-4 sm:p-6 border-b border-gray-700 flex-shrink-0">
             <h2 className="text-xl sm:text-2xl font-bold text-white truncate">Profile</h2>
+            
             <button
               onClick={onClose}
               className="text-gray-400 hover:text-white transition-colors flex-shrink-0 ml-2"

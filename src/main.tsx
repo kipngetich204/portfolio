@@ -4,7 +4,7 @@ import App from './App.tsx'
 import '@/index.css'
 import '@/lib/firebase'
 import Preview from '@/Preview'
-
+import { Card } from './components/layout/ProjectCard.tsx'
 /* createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
@@ -37,10 +37,11 @@ createRoot(document.getElementById('root')!).render(
 import { RouterProvider } from 'react-router-dom'
 import '@/index.css'
 import { router } from '@/app/router'
-
+import ProjectCard from './features/projects/ProjectCard.tsx'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    {/* <RouterProvider router={router} /> */}
+    <Card/>
   </StrictMode>,
 )
 import { getPublishedProjects, getFeaturedProjects, getProjectBySlug } from '@/features/projects/projectsService'

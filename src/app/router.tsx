@@ -1,7 +1,13 @@
 import { createBrowserRouter, Link, Outlet, ScrollRestoration } from 'react-router-dom'
 import SiteLayout from '@/components/layout/SiteLayout'
 import { Container, buttonClasses } from '@/components/ui'
-
+import Home from '@/pages/Home'
+import Projects from '@/pages/Projects'
+import ProjectDetail from '@/pages/ProjectDetail'
+import Skills from '@/pages/Skills'
+import About from '@/pages/About'
+import Privacy from '@/pages/Privacy'
+import Contact from '@/pages/Contact'
 /** Wraps every route so each navigation starts at the top of the page. */
 function Root() {
   return (
@@ -19,7 +25,7 @@ function Placeholder({ title }: { title: string }) {
       <h1 className="text-3xl font-semibold">{title}</h1>
       <p className="mt-3 text-muted">This page is not built yet.</p>
     </Container>
-  )
+  )  
 }
 
 function NotFound() {
@@ -41,6 +47,13 @@ export const router = createBrowserRouter([
       {
         element: <SiteLayout />,
         children: [
+          { path: 'contact', element: <Contact /> },
+          { path: 'privacy', element: <Privacy /> },
+          { path: 'about', element: <About /> },
+          { path: 'skills', element: <Skills /> },
+          { path: 'projects/:slug', element: <ProjectDetail /> },
+          { path: 'projects', element: <Projects /> },
+          { index: true, element: <Home /> },
           { index: true, element: <Placeholder title="Home" /> },
           { path: 'projects', element: <Placeholder title="Projects" /> },
           { path: 'projects/:slug', element: <Placeholder title="Project detail" /> },
@@ -54,4 +67,4 @@ export const router = createBrowserRouter([
       // /admin routes are added in Slice 3, outside SiteLayout.
     ],
   },
-])
+]) 

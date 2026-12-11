@@ -22,7 +22,6 @@ import {
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest'
 
 const rules = readFileSync('firestore.rules', 'utf8')
-
 // Read the owner UID from the rules file itself so the tests always match it.
 const uidMatch = rules.match(/request\.auth\.uid == '([^']+)'/)
 const OWNER_UID = uidMatch?.[1] ?? ''
