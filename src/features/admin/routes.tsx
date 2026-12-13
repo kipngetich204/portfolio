@@ -43,6 +43,10 @@ export const adminRoutes: RouteObject = {
   path: 'projects/:id',
   lazy: async () => ({ Component: (await import('./AdminProjectForm')).default }),
 },
+{
+  path: 'cv',
+  lazy: async () => ({ Component: (await import('./AdminCv')).default }),
+},
           ],
         },
       ],

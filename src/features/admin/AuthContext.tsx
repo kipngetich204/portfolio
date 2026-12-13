@@ -10,7 +10,7 @@ export type AuthState =
 
 const AuthContext = createContext<AuthState>({ status: 'loading' })
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export const  AuthProvider= ({ children }: { children: ReactNode })=> {
   const [state, setState] = useState<AuthState>({ status: 'loading' })
 
   useEffect(() => {

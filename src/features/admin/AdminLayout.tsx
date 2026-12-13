@@ -8,6 +8,7 @@ import { signOutOwner } from '@/features/admin/auth'
 const NAV_ITEMS = [
   { to: '/admin', label: 'Overview', end: true },
   { to: '/admin/projects', label: 'Projects', end: false },
+  { to: '/admin/cv', label: 'CV', end: false },
 ]
 
 function navClass({ isActive }: { isActive: boolean }): string {

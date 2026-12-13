@@ -3,14 +3,14 @@ import { Download } from 'lucide-react'
 import { ButtonLink, Card, Container, SectionHeading } from '@/components/ui'
 import { getEducation, getExperience, getProfile } from '@/features/profile/profileService'
 import { useAsync } from '@/lib/useAsync'
-
-// Same static CV file as the header button (free plan, no Storage).
-const CV_PATH = '/cv/Kipngetich-Brian-CV.pdf'
+import { getCvUrl } from '@/features/profile/cvService'
 
 export default function About() {
   const state = useAsync(async () => {
-    const [profile, education, experience] = await Promise.all([getProfile(), getEducation(), getExperience()])
-    return { profile, education, experience }
+const [profile, education, experience, cvUrl] = await Promise.all([
+  getProfile(), getEducation(), getExperience(), getCvUrl(),
+])
+return { profile, education, experience, cvUrl }
   })
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function About() {
     )
   }
 
-  const { profile, education, experience } = state.data
+  const { profile, education, experience, cvUrl } = state.data
 
   return (
     <Container className="py-16">
@@ -54,7 +54,7 @@ export default function About() {
         )}
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href={CV_PATH} download variant="primary">
+          <ButtonLink href={cvUrl} download variant="primary">
             <Download size={16} aria-hidden="true" />
             Download CV
           </ButtonLink>
@@ -87,7 +87,7 @@ export default function About() {
                 </Card>
               </li>
             ))}
-          </ul>
+          </ul>\ 
         </section>
       )}
 
