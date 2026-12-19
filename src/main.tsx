@@ -66,3 +66,6 @@ console.log('changed:', changes)
 console.log('same:', diffFields({ a: 1, tags: ['x'] }, { a: 1, tags: ['x'] }))
 console.log('summary:', summarize('update', 'project', 'My App', changes))
 console.log('create:', diffFields(null, { title: 'New' }))
+const url = new URL("https://www.bing.com/search?q=reactnode&cvid=6e83f80eff4f4221871b9d7cd68af808&gs_lcrp=EgRlZGdlKgYIABBFGDkyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQDIGCAQQABhAMgYIBRAAGEDSAQgyNDYwajBqOagCCLACAQ&FORM=ANAB01&PC=U531")
+
+console.log(url)

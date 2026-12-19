@@ -4,6 +4,7 @@ import { Download, Menu, X } from 'lucide-react'
 import { ButtonLink, Container } from '@/components/ui'
 import { getProfile } from '@/features/profile/profileService'
 import type { Profile } from '@/types'
+import { trackCvDownload, trackExternalLink } from '@/features/tracking/trackingService'
 
 // The CV is a static file served from /public/cv/ (the free plan has no Storage).
 // Later this value will come from the config/cv document.
@@ -111,21 +112,21 @@ export default function SiteLayout() {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {profile?.githubUrl && (
               <li>
-                <a className="hover:text-fg" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
+                <a className="hover:text-fg" href={profile.githubUrl} target="_blank" onClick={()=> trackExternalLink('github')} rel="noopener noreferrer">
                   GitHub
                 </a>
               </li>
             )}
             {profile?.linkedinUrl && (
               <li>
-                <a className="hover:text-fg" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                <a className="hover:text-fg" href={profile.linkedinUrl} target="_blank" onClick={()=> trackExternalLink('linkedin')} rel="noopener noreferrer">
                   LinkedIn
                 </a>
               </li>
             )}
             {profile?.email && (
               <li>
-                <a className="hover:text-fg" href={`mailto:${profile.email}`}>
+                <a className="hover:text-fg" onClick={()=> trackExternalLink('email')} href={`mailto:${profile.email}`}>
                   Email
                 </a>
               </li>

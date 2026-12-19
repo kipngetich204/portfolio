@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Button, Container, SectionHeading } from '@/components/ui'
 import { LIMITS, sendContactMessage, validateContact, type ContactErrors } from '@/features/contact/contactService'
+import { trackContactSubmit } from '@/features/tracking/trackingService'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -36,11 +37,13 @@ export default function Contact() {
     setStatus('sending')
     try {
       await sendContactMessage(values)
+      trackContactSubmit(true)
       setName('')
       setEmail('')
       setMessage('')
       setStatus('success')
     } catch {
+      trackContactSubmit(false)
       setStatus('error')
     }
   }

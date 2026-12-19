@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Container, SectionHeading } from '@/components/ui'
 
-const LAST_UPDATED = '10 December 2026'
+const LAST_UPDATED = '19 December 2026'
 
 export default function Privacy() {
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function Privacy() {
         <section aria-labelledby="who-heading">
           <h2 id="who-heading" className="mb-3 text-xl font-semibold text-fg">
             Who is responsible
-          </h2>
+          </h2> 
           <p>
             This website is run by Kipngetich Brian as a personal portfolio. To ask a question about this notice or
             about your data, use the contact page.
@@ -40,6 +40,9 @@ export default function Privacy() {
             <li>When you click a link to GitHub, LinkedIn, email, or a project&rsquo;s code or demo.</li>
             <li>Whether a contact form submission succeeded (not what it said).</li>
           </ul>
+          <p className="mt-3">
+  If your browser sends a &ldquo;Do Not Track&rdquo; signal, nothing is recorded.
+</p>
         </section>
 
         <section aria-labelledby="not-heading">

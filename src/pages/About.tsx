@@ -4,7 +4,7 @@ import { ButtonLink, Card, Container, SectionHeading } from '@/components/ui'
 import { getEducation, getExperience, getProfile } from '@/features/profile/profileService'
 import { useAsync } from '@/lib/useAsync'
 import { getCvUrl } from '@/features/profile/cvService'
-
+import { trackCvDownload, trackExternalLink } from '@/features/tracking/trackingService'
 export default function About() {
   const state = useAsync(async () => {
 const [profile, education, experience, cvUrl] = await Promise.all([
@@ -54,17 +54,17 @@ return { profile, education, experience, cvUrl }
         )}
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink href={cvUrl} download variant="primary">
+          <ButtonLink href={cvUrl}  onClick={trackCvDownload}  download variant="primary">
             <Download size={16} aria-hidden="true" />
             Download CV
           </ButtonLink>
           {profile?.githubUrl && (
-            <ButtonLink href={profile.githubUrl} external variant="secondary">
+            <ButtonLink href={profile.githubUrl} onClick={()=> trackExternalLink('github')}  external variant="secondary">
               GitHub
             </ButtonLink>
           )}
           {profile?.linkedinUrl && (
-            <ButtonLink href={profile.linkedinUrl} external variant="secondary">
+            <ButtonLink onClick={()=>trackExternalLink('linkedin')} href={profile.linkedinUrl} external variant="secondary">
               LinkedIn
             </ButtonLink>
           )}

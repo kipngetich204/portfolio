@@ -12,7 +12,7 @@ import { adminRoutes } from '@/features/admin/routes'
 import { Button } from '@/components/ui'
 import { useAuth } from '@/features/admin/AuthContext'
 import { createProject, deleteProject, updateProject } from '@/features/admin/projectsAdminService'
-
+import TrackPageViews from '@/features/tracking/TrackPageViews'
 const base = {
   title: 'Temp Test', summary: 's', category: 'Test', techTags: ['x'], status: 'ongoing' as const,
   objective: 'o', architecture: 'a', decisions: 'd', challenges: 'c', outcome: 'out',
@@ -39,6 +39,7 @@ function TempAdminTest() {
 function Root() {
   return (
     <>
+    <TrackPageViews />
       <Outlet />
       <ScrollRestoration />
     </>

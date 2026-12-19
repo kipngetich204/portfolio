@@ -35,13 +35,34 @@ export const adminRoutes: RouteObject = {
             {
   path: 'projects',
   lazy: async () => ({ Component: (await import('./AdminProjects')).default }),
-},{
+},
+{
+  path: 'profile',
+  lazy: async () => ({ Component: (await import('./AdminProfile')).default }),
+},
+{
   path: 'projects/new',
   lazy: async () => ({ Component: (await import('./AdminProjectForm')).default }),
 },
 {
   path: 'projects/:id',
   lazy: async () => ({ Component: (await import('./AdminProjectForm')).default }),
+},
+{
+  path: 'activity',
+  lazy: async () => ({ Component: (await import('./AdminActivity')).default }),
+},
+{
+  path: 'audit',
+  lazy: async () => ({ Component: (await import('./AdminAudit')).default }),
+},
+{
+  path: 'messages',
+  lazy: async () => ({ Component: (await import('./AdminMessages')).default }),
+},
+{
+  index: true,
+  lazy: async () => ({ Component: (await import('./AdminOverview')).default }),
 },
 {
   path: 'cv',

@@ -11,7 +11,7 @@ import './index.css'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
-
+   
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'about', 'skills', 'projects', 'contact'];
@@ -24,7 +24,7 @@ export default function App() {
           const offsetBottom = offsetTop + element.offsetHeight;
           
           if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) {
-            setActiveSection(section);
+            setActiveSection(section);    
             break;
           }
         }

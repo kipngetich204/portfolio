@@ -5,6 +5,7 @@ import { ButtonLink, Container, Tag, buttonClasses } from '@/components/ui'
 import { getProjectBySlug } from '@/features/projects/projectsService'
 import { useAsync } from '@/lib/useAsync'
 import type { Project } from '@/types'
+import { trackExternalLink, trackProjectView } from '@/features/tracking/trackingService'
 
 const STATUS_LABEL: Record<Project['status'], string> = {
   completed: 'Completed',
@@ -29,6 +30,10 @@ export default function ProjectDetail() {
   useEffect(() => {
     document.title = project ? `${project.title} | Engineering Portfolio` : 'Project | Engineering Portfolio'
   }, [project])
+
+  useEffect(() => {
+  if (project) trackProjectView(project.id)
+}, [project])
 
   if (state.status === 'loading') {
     return (
@@ -81,13 +86,13 @@ export default function ProjectDetail() {
         {(project.repoUrl || project.demoUrl) && (
           <div className="mt-6 flex flex-wrap gap-3">
             {project.repoUrl && (
-              <ButtonLink href={project.repoUrl} external variant="secondary">
+              <ButtonLink onClick={()=>trackExternalLink('repo', project.id)} href={project.repoUrl} external variant="secondary">
                 <Github size={16} aria-hidden="true" />
                 Source code
               </ButtonLink>
             )}
             {project.demoUrl && (
-              <ButtonLink href={project.demoUrl} external variant="primary">
+              <ButtonLink href={project.demoUrl} onClick={()=> trackExternalLink('demo', project.id)} external variant="primary">
                 <ExternalLink size={16} aria-hidden="true" />
                 Live demo
               </ButtonLink>

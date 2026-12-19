@@ -18,7 +18,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function validateContact(input: NewContactMessage): { values: NewContactMessage; errors: ContactErrors } {
   const values: NewContactMessage = {
     name: input.name.trim(),
-    email: input.email.trim(),
+    email: input.email.trim(),  
     message: input.message.trim(),
   }
   const errors: ContactErrors = {}
@@ -30,7 +30,7 @@ export function validateContact(input: NewContactMessage): { values: NewContactM
   else if (!EMAIL_PATTERN.test(values.email) || values.email.length > LIMITS.email)
     errors.email = 'Please enter a valid email address.'
 
-  if (!values.message) errors.message = 'Please write a message.'
+  if (!values.message) errors.message  = 'Please write a message.'
   else if (values.message.length > LIMITS.message)
     errors.message = `Please keep your message under ${LIMITS.message} characters.`
 
